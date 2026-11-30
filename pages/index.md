@@ -9,6 +9,8 @@ permalink: /
 <script>{% include landing/stars-background.js %}</script>
 <script>{% include landing/spaceship.js %}</script>
 <script>{% include landing/button-rocket.js %}</script>
+<style>{% include holidays/christmas/christmas.css %}</style>
+<script>{% include holidays/christmas/christmas.js %}</script>
 
 {% include landing/section-1-title-and-get-started.html
     title="<h1>A simple web framework<br>for Java and Kotlin</h1>"
