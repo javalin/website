@@ -1,0 +1,291 @@
+/* Christmas theme for the landing page, modelled on LiveGuide's "Christmas Dark": warm dark sections,
+   cream text, champagne-gold accents, script headings, and a fir-and-bokeh photo behind the hero.
+   Everything is scoped to body.christmas, which christmas.js adds (in December only), so this is inert
+   without it. The script font is loaded by christmas.js too, so nothing is fetched the rest of the year. */
+
+body.christmas {
+    --xmas-bg: #1c1412;
+    --xmas-bg-raised: #2a1e19;
+    --xmas-text: #fbf3e6;
+    --xmas-text-muted: #dccab2;
+    --xmas-gold: #d8b56d;
+    --xmas-gold-light: #e8cb8f;
+    --xmas-gold-dark: #ad8336;
+    --xmas-on-gold: #24170a;
+    --xmas-glass: rgba(24, 18, 16, 0.55);
+    --xmas-glass-border: rgba(255, 236, 205, 0.16);
+    /* Metallic gold: highlight, mid gold, darker band, highlight again. A flat color just reads as yellow. */
+    --xmas-gold-metal: linear-gradient(135deg, #fff1c8 0%, #e3c27c 22%, #ad8336 48%, #f1d999 62%, #a2772d 84%, #d6b26a 100%);
+    /* The site's shared components (cards, footer, the "Star us" popup) read these, so point them at the palette */
+    --jv-color-text: var(--xmas-text-muted);
+    --jv-color-text-light: #b9a58c;
+    --jv-color-heading: var(--xmas-text);
+    --jv-color-primary: var(--xmas-gold-light);
+    --jv-color-bg-main: var(--xmas-bg-raised);
+    --jv-color-bg-light: #221815;
+    --jv-color-border: var(--xmas-glass-border);
+    --jv-color-border-light: var(--xmas-glass-border);
+    --jv-shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35);
+    --jv-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.45);
+    background: var(--xmas-bg);
+}
+
+/* Header and footer */
+body.christmas header.top-nav-header {
+    background: #140e0c;
+}
+body.christmas header.top-nav-header nav ul.top-nav li a:hover,
+body.christmas #discord-link:hover svg,
+body.christmas #github-link:hover svg {
+    color: var(--xmas-gold-light) !important;
+    fill: var(--xmas-gold-light);
+}
+body.christmas footer {
+    background: #140e0c;
+    border-top-color: var(--xmas-glass-border);
+    color: var(--xmas-text-muted);
+}
+body.christmas footer a {
+    color: var(--xmas-gold);
+}
+
+/* Section titles in a cursive script (scaled up: script fonts read smaller than sans-serif) */
+body.christmas .landing h1 {
+    font-family: "Dancing Script", cursive;
+    font-weight: 700;
+    font-size: 2.6em;
+    letter-spacing: 0;
+    text-decoration: none;
+}
+@media (max-width: 480px) {
+    body.christmas .landing h1 {
+        font-size: 9.75vw; /* landing.css's 7.5vw, scaled up for the script font */
+    }
+}
+body.christmas .bluepart h1 {
+    color: var(--xmas-text);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 196, 120, 0.25);
+}
+body.christmas .whitepart h1 {
+    background: var(--xmas-gold-metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+/* Dark sections: the blinking stars give way to snow (christmas.js), but their layer stays because the snow
+   and the sleighs live inside it. The cursor trail stays too, as gold sparkles. */
+body.christmas .bluepart {
+    background: var(--xmas-bg-raised);
+}
+body.christmas .bluepart.blackpart {
+    background: var(--xmas-bg);
+}
+body.christmas .bluepart.sponsors-part {
+    background: #140e0c !important; /* section-sponsors.html sets its own background with !important */
+}
+body.christmas .bluepart.blackpart:first-of-type {
+    overflow: hidden;
+}
+/* The photo is only 1508x848, so instead of 'cover' (which blows it up a lot on wide screens) it's sized
+   from the hero's height: 130% is roughly its native resolution on a normal screen. Anchored left (the tree),
+   centered vertically, with its right edge fading into the background on very wide screens.
+   It's blurred into bokeh so it reads as an abstract backdrop rather than a stock photo (which also means
+   it can take a lighter overlay). Shifted left by 3x the blur radius so the soft edge stays off-screen. */
+body.christmas .bluepart.blackpart:first-of-type::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -18px;
+    height: 130%;
+    transform: translateY(-50%);
+    aspect-ratio: 1508 / 848;
+    background: linear-gradient(rgba(28, 20, 18, 0.35), rgba(28, 20, 18, 0.65)),
+        url("/img/holidays/christmas/christmas-bg.jpg") center / cover no-repeat;
+    filter: blur(6px) saturate(1.1);
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+body.christmas .stars-container {
+    background: transparent !important;
+}
+body.christmas .stars-container .star {
+    display: none;
+}
+body.christmas .cursor-star {
+    color: #e3c27c !important;
+}
+body.christmas .bluepart *::selection {
+    background: var(--xmas-gold);
+    color: var(--xmas-on-gold);
+}
+body.christmas .bluepart > p {
+    color: var(--xmas-text-muted);
+}
+body.christmas .bluepart > p > a {
+    color: var(--xmas-gold-light);
+    border-bottom-color: var(--xmas-gold-light);
+}
+
+/* Code samples as dark frosted glass */
+body.christmas .bluepart .multitab-code {
+    border: 1px solid var(--xmas-glass-border);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+}
+body.christmas .bluepart .multitab-code ul,
+body.christmas .bluepart.blackpart .multitab-code ul {
+    background: rgba(20, 14, 12, 0.6);
+    border-bottom-color: var(--xmas-glass-border);
+}
+body.christmas .bluepart .multitab-code pre,
+body.christmas .bluepart.blackpart .multitab-code pre {
+    background: rgba(12, 8, 7, 0.65);
+}
+body.christmas .bluepart .multitab-code pre code {
+    color: var(--xmas-text);
+}
+body.christmas .bluepart .multitab-code ul li {
+    color: var(--xmas-text-muted);
+}
+body.christmas .bluepart .multitab-code ul li.active {
+    color: var(--xmas-gold-light);
+    background: rgba(216, 181, 109, 0.14);
+}
+body.christmas .bluepart .multitab-code pre code .token.keyword { color: #e3c27c; }
+body.christmas .bluepart .multitab-code pre code .token.function { color: #8fc59b; }
+body.christmas .bluepart .multitab-code pre code .token.string { color: #c9dfb0; }
+body.christmas .bluepart .multitab-code pre code .token.number { color: #f0a070; }
+body.christmas .bluepart .multitab-code pre code .token.comment { color: #a8998a; }
+
+/* Buttons in metallic gold */
+body.christmas .landing-btn,
+body.christmas .blackpart .landing-btn {
+    background: var(--xmas-gold-metal);
+    border-color: var(--xmas-gold-dark);
+    color: var(--xmas-on-gold);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+body.christmas .landing-btn:hover {
+    background: var(--xmas-gold-metal);
+    filter: brightness(1.12);
+    color: var(--xmas-on-gold);
+    border-color: var(--xmas-gold-dark);
+}
+body.christmas .landing-btn.arrow svg,
+body.christmas .landing-btn.arrow:hover svg,
+body.christmas .landing-btn.force-hover svg {
+    fill: var(--xmas-on-gold) !important;
+}
+/* button-rocket.js's easter egg (the docs button flies off after 10 rockets, or sleighs) turns it white */
+body.christmas .landing-btn.force-hover {
+    background: var(--xmas-gold-metal) !important;
+    color: var(--xmas-on-gold) !important;
+    border-color: var(--xmas-gold-dark) !important;
+}
+
+/* Light sections go warm dark, with frosted cards */
+body.christmas .whitepart {
+    background: #221815;
+    color: var(--xmas-text-muted);
+}
+body.christmas .whitepart a {
+    color: var(--xmas-gold-light);
+}
+body.christmas .boxes .box {
+    background: var(--xmas-glass);
+    border: 1px solid var(--xmas-glass-border);
+    border-left: 4px solid var(--xmas-gold);
+    border-radius: 6px;
+    color: var(--xmas-text-muted);
+}
+/* The cards aren't links, so no lift on hover (and no blue glow, which vanishes on dark), just a warm edge */
+body.christmas .boxes .box:hover {
+    transform: none;
+    box-shadow: var(--jv-shadow-card), 0 0 0 1px rgba(216, 181, 109, 0.35);
+}
+body.christmas .boxes .box h2 {
+    color: var(--xmas-text);
+}
+body.christmas .boxes .box code {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--xmas-gold-light);
+}
+body.christmas .stat-card {
+    background: var(--xmas-glass);
+    border: 1px solid var(--xmas-glass-border);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+body.christmas .stat-label {
+    color: var(--xmas-text);
+}
+body.christmas .stat-sublabel,
+body.christmas .community-stats-date {
+    color: var(--xmas-text-muted);
+}
+
+/* Gold glyphs: the gradient clipped to the icon or number, with a soft shadow for depth */
+body.christmas .boxes .box .icon::before,
+body.christmas .stat-icon i::before,
+body.christmas .stat-number {
+    background: var(--xmas-gold-metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+/* "Used by" strip stays white (the logo files have white backgrounds), with a gold rule */
+body.christmas .small-used-by::after {
+    background: linear-gradient(90deg, transparent 0%, var(--xmas-gold) 50%, transparent 100%);
+}
+
+/* Santa's sleigh (flown by christmas.js) replaces the rockets and their exhaust */
+body.christmas .spaceship,
+body.christmas .smoke-particle {
+    display: none !important;
+}
+body.christmas .xmas-sleigh {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    will-change: transform;
+    filter: drop-shadow(0 0 8px rgba(255, 214, 140, 0.45));
+}
+/* Each spark waits a moment before fading in, so it appears a little behind the sleigh rather than at it */
+body.christmas .xmas-sleigh-dust {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    color: #f1d999;
+    text-shadow: 0 0 6px rgba(227, 194, 124, 0.9);
+    animation: xmas-sleigh-dust 2.4s ease-out 0.12s both;
+}
+/* Fade in quickly, linger at full brightness, then drift down and fade */
+@keyframes xmas-sleigh-dust {
+    0% { opacity: 0; transform: translateY(0) scale(0.8); }
+    12% { opacity: 1; }
+    60% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(18px) scale(1.3); }
+}
+
+/* Santa hat on the logo ball (added by christmas.js, drawn in the logo's coordinates) */
+body.christmas #logo {
+    position: relative;
+}
+@media (max-width: 600px) {
+    body.christmas header.top-nav-header {
+        padding-top: 18px; /* room for the hat, which sticks out above the logo */
+    }
+}
+body.christmas .xmas-logo-hat {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
