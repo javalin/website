@@ -147,4 +147,17 @@ please report it on GitHub (link in plugin card).
     docsUrl="/plugins/micrometer"
     ratingIssueNr="137"
 %}
+
+{% include plugins/pluginCard.html
+    title="Paymos Webhooks"
+    description="
+        Fail-closed webhook verification and RFC 9457 ProblemDetails plugin for
+        <a href='https://paymos.io/docs/webhooks/verify'>Paymos</a>.
+        Provides constant-time X-Webhook-Signature HMAC-SHA256 verification with dual-secret rotation,
+        bounded 1 MiB body buffering with downstream replay, replay deduplication, and request signing.
+    "
+    bundled="false"
+    author="Paymos-labs"
+    docsUrl="https://github.com/Paymos-labs/javalin-paymos"
+%}
 </div>
