@@ -169,49 +169,14 @@ keystoreFromPath("/path/to/keystore.jks", "keystorePassword");          // load 
 keystoreFromClasspath("keyStoreName.p12", "keystorePassword");          // load the keystore from the given path in the classpath.
 keystoreFromInputStream(keystoreInputStream, "keystorePassword");       // load the keystore from the given input stream.
 ```
-Custom key manager:
+
+Custom key manager (added in Javalin 7.3.0):
 
 ```java
 keyManager(x509ExtendedKeyManager);                                     // load the identity from a custom key manager, see "Serving multiple certificates (SNI)".
 ```
 
-Custom key manager (added in Javalin 7.3.0):
-
-```java
-keyManager(x509ExtendedKeyManager);                                      // load the identity from a custom key manager.
-```
-
 Each of these methods are mutually exclusive, so only one of them can be used at a time.
-
-#### Multiple certificates (SNI)
-
-To serve a different certificate for each host name, combine one key manager per certificate
-and route each certificate alias to its host name, using the [Ayza](https://github.com/Hakky54/ayza)
-library that the plugin already depends on:
-
-{% capture java %}
-X509ExtendedKeyManager keyManager = KeyManagerUtils.combine(List.of(
-    KeyManagerUtils.createKeyManager(alphaKeyStore, password),
-    KeyManagerUtils.createKeyManager(betaKeyStore, password)
-));
-KeyManagerUtils.addIdentityRoute(keyManager, "alpha", "https://alpha.example.com:443");
-KeyManagerUtils.addIdentityRoute(keyManager, "beta", "https://beta.example.com:443");
-
-SslPlugin plugin = new SslPlugin(conf -> conf.keyManager(keyManager));
-{% endcapture %}
-{% capture kotlin %}
-val keyManager = KeyManagerUtils.combine(listOf(
-    KeyManagerUtils.createKeyManager(alphaKeyStore, password),
-    KeyManagerUtils.createKeyManager(betaKeyStore, password)
-))
-KeyManagerUtils.addIdentityRoute(keyManager, "alpha", "https://alpha.example.com:443")
-KeyManagerUtils.addIdentityRoute(keyManager, "beta", "https://beta.example.com:443")
-
-val plugin = SslPlugin { conf -> conf.keyManager(keyManager) }
-{% endcapture %}
-{% include macros/docsSnippet.html java=java kotlin=kotlin %}
-
-Here `"alpha"` and `"beta"` are the certificate aliases in the key stores. Clients that send no SNI host name, or an unknown one, still get one of the certificates.
 
 ### Advanced configuration
 
@@ -234,7 +199,7 @@ To select the certificate based on the SNI hostname sent by the client, build a 
 [ayza](https://github.com/Hakky54/ayza) (already a dependency of the plugin), with one identity per certificate
 and an identity route per hostname, and load it with `keyManager`:
 
-```java
+{% capture java %}
 // One keystore per certificate. With PEM files, use
 // KeyStoreUtils.createIdentityStore(PemUtils.loadPrivateKey(keyPath), password, "alpha", PemUtils.loadCertificate(certPath))
 X509ExtendedKeyManager keyManager = KeyManagerUtils.combine(
@@ -245,10 +210,22 @@ X509ExtendedKeyManager keyManager = KeyManagerUtils.combine(
 KeyManagerUtils.addIdentityRoute(keyManager, "alpha", "https://alpha.example.com:443");
 KeyManagerUtils.addIdentityRoute(keyManager, "beta", "https://beta.example.com:443");
 
-new SslPlugin(ssl->{
-    ssl.keyManager(keyManager);
-});
-```
+SslPlugin plugin = new SslPlugin(conf -> conf.keyManager(keyManager));
+{% endcapture %}
+{% capture kotlin %}
+// One keystore per certificate. With PEM files, use
+// KeyStoreUtils.createIdentityStore(PemUtils.loadPrivateKey(keyPath), password, "alpha", PemUtils.loadCertificate(certPath))
+val keyManager = KeyManagerUtils.combine(
+    KeyManagerUtils.createKeyManager(KeyStoreUtils.loadKeyStore(Path.of("alpha.p12"), password), password),
+    KeyManagerUtils.createKeyManager(KeyStoreUtils.loadKeyStore(Path.of("beta.p12"), password), password)
+)
+// Route each alias to its hostname(s), the port is required
+KeyManagerUtils.addIdentityRoute(keyManager, "alpha", "https://alpha.example.com:443")
+KeyManagerUtils.addIdentityRoute(keyManager, "beta", "https://beta.example.com:443")
+
+val plugin = SslPlugin { conf -> conf.keyManager(keyManager) }
+{% endcapture %}
+{% include macros/docsSnippet.html java=java kotlin=kotlin %}
 
 Good to know:
  - Each certificate must be its own identity: a keystore with several aliases has to be split into one keystore per alias.
